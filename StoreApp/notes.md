@@ -303,4 +303,177 @@ List<T> Fundamentals:
 		   * Choose an array when the number of elements is fixed and indexed storage is the clearest representation.
 		   * Choose List<T> when elements need to be added or removed while the collection is in use.
 		   * Both collections are ordered, zero-indexed, generic, iterable, and allow duplicate values.
-		   * Neither structure automatically provides meaningful key-based lookup or uniqueness rule. Later structures will introduce collections for that. 
+		   * Neither structure automatically provides meaningful key-based lookup or uniqueness rule. Later structures will introduce collections for that.
+		   
+
+
+
+
+
+
+
+
+
+
+Dictionary<TKey, TValue>: 
+
+
+	* This product list is excellent for displaying products in order, but finding one product by an SKU (the identifier code) requires searching through the
+	   entire list. An SKU is not merely a position; it is a meaningful, unique identifier. that makes this feature a natural fit for Dictionary<TKey, TValue>
+
+	   What is a Dictionary? A dictionary stores pairs. Each pair contains a key and a value. The key identifies the value, much like a word identifies its definition
+	   in a printed dictionary. 
+		   Dictionary<string, decimal> prices = new();
+		   prices.Add("ELE-001", 29.99m);
+		   prices.Add("GRO-004", 14.50m);
+
+		   Console.WriteLine(prices["ELE-001"]); // 29.99
+
+		   * Here, string is the key type and decimal is the value type. A store dictionary can instead map a string SKU to an entire
+		     Product object: Dictionary<string, Product>
+
+		   * Keys MUST be unique: A dictionary cannot contain the same key twice. Two products may share a price or department because
+		     values do NOT need to be unique, but each SKU key must identify only one product. 
+
+		        var productsBySku = new Dictionary<string, string>
+				{
+					["ELE-001"] = "Wireless mouse",
+					["GRO-004"] = "Coffee Beans"
+				};
+
+				// Throws ArguementException because ELE-001 already exists.
+				//productsBySku.Add("ELE-001", "Keyboard"); 
+
+				The indexer uses square brackets. During initialization it adds the pairs. On an existing dictionary, 
+				assigning through the indexer adds a missing key or replaces the value of an existing key. Use that behavior 
+				deliberately; it can overwrite data. 
+
+		  * ADDING PAIRS SAFELY:
+
+			var stocksBySku = new Dictionary<string, int>();
+			stocksBySku.Add("ELE-001", 12);
+
+			bool added = stocksBySku.TryAdd("GRO-004", 20);
+			bool duplicateAdded = stocksBySku.TryAdd("ELE-001", 99);
+
+			Console.WriteLine(added); // True
+			Console.WriteLine(duplicateAdded); // False
+
+			Add throws when the Key already exists. TryAdd returns false instead. Both are useful: 
+			choose whether a duplicate represents an exceptional programming mistake or an expected condition that the application 
+			should handle. 
+
+
+		
+		* Reading Values Safely: 
+		
+        // READING VALUES SAFELY: 
+        if(stocksBySku.TryGetValue("ELE-001", out int stock))
+        {
+            Console.WriteLine($"Stock: {stock}");
+        } else
+        {
+            Console.WriteLine("Product not found.");
+        }
+
+		Reading stocksBySku["MISSING"] throws KeyNotFoundException. TryGetValue is usually the best choice when a 
+		key comes from user input because a missing value is a normal possibility. It checks for the key and retrieves its value
+		in one operation. ContainsKey answers only whether a key exists. Avoid checking with ContainsKey and then reading with the 
+		indexer when TryGetValue can do both jobs clearly.
+
+
+
+		* Updating and Removing Pairs: 
+
+		// UPDATING AND REMOVING PAIRS: 
+        var reassignedStock = stocksBySku["ELE-001"] = 15;
+        bool removed = stocksBySku.Remove("GRO-004");
+        Console.WriteLine(removed);
+        Console.WriteLine(reassignedStock);
+
+        stocksBySku.Clear();
+
+		Assigning through the indexer changes the value associated with a key. Remove returns whether a pair was removed, and 
+		Clear removes every pair. Removing a dictionary entry does not destory an object that may also be referenced elsewhere. 
+
+
+
+		* Iterating through a Dictionary: 
+		// ITERATING THROUGH A DICTIONARY: 
+        foreach(KeyValuePair<string, int> pair in stocksBySku)
+        {
+            Console.WriteLine($"{pair.Key}: {pair.Value}"); 
+        }
+
+        foreach(string sku in stocksBySku.Keys)
+        {
+            Console.WriteLine(sku); 
+        }
+
+        foreach(int quantity in stocksBySku.Values)
+        {
+            Console.WriteLine(quantity); 
+        }
+
+		Enumerating the dictionary produces KeyValuePair<TKey, TValue> values. The Keys and Values properties provide views
+		of only one side of the pairs. Do NOT depend on dictionary order to communicate business meaning; use a list when ordered presentation is the 
+		requirement. 
+
+
+
+
+		* String Keys and Comparers:
+		
+        // STRING KEYS AND COMPARERS: 
+        var productsBySku = new Dictionary<string, Product>(
+            StringComparer.OrdinalIgnoreCase); 
+
+		By deafult, string keys are case-sensitive, so ELE-001 and ele-001 are different keys. SKU input
+		should not fail because of letter casing, so the store uses StringComparer.OrdinalIgnoreCase. The comparer belongs
+		to the dictionary applies consistently to additions and lookups. 
+
+		A string comparer is the rule the dictionary uses to decide whether two string keys are equal. Ordinal compares their
+		character values rather than  applying the language rules of a particular culture. IgnoreCase makes uppercase and lowercase versions compare as equal.
+		This culture-independent behavior is appropriate for identifiers such as SKUs, file extensions, protocol values, and internal codes.
+
+		 var productsBySku = new Dictionary<string, Product>(
+         StringComparer.OrdinalIgnoreCase);
+
+        productsBySku["ELE-001"] = null; 
+
+        productsBySku.ContainsKey("ELE-001"); // True
+        productsBySku.ContainsKey("ele-001"); // also True
+
+
+
+
+		* List or Dictionary? 
+		  
+		  * Use List<T> when values form an ordered sequence and you work with positions or the whole collection.
+		  * Use Dictionary<Tkey, TValue> when a unique key is the natural way to locate a value.
+		  * A dictionary is NOT a replacement for every list. The store keeps its Product list for ordered display.
+		  * The store adds a dictionary as an index for direct SKU lookup. 
+
+		Using both collections means the application must keep them synchronized. Later applications might choose an authoritative collection or hide
+		synchronization inside a dedicated service. Here, maintaing both explicitly makes their different purposes visible. 
+
+
+
+
+
+
+
+
+
+
+
+
+HashSet<T>: 
+
+	* Products can have descriptive tags such as wireless, computer, and accessory. A product should never contain the same tag
+	  twice, even if a user types it with different capitalization. This requirement introduces HashSet<T>. Using HashSets we will build the
+	  store's Manage Product Tags feature.
+
+	* So what is a HashSet? A HashSet<T> is a collection of unique values. It answers a simple question clearly
+	  which is: (is the value a member of the set?) Unlike a dictionary, it stores values by themselves rather than key-value pairs.
+

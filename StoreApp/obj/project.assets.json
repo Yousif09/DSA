@@ -79,7 +79,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "Spectre.Console >= 0.57.2"
+      "Spectre.Console >= *"
     ]
   },
   "packageFolders": {
@@ -89,9 +89,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\yalbo\\Projects\\DSA\\StoreApp\\StoreApp.csproj",
-      "projectName": "StoreApp",
-      "projectPath": "C:\\Users\\yalbo\\Projects\\DSA\\StoreApp\\StoreApp.csproj",
+      "projectUniqueName": "C:\\Users\\yalbo\\Projects\\DSA\\StoreApp\\Usings.csproj",
+      "projectName": "Usings",
+      "projectPath": "C:\\Users\\yalbo\\Projects\\DSA\\StoreApp\\Usings.csproj",
       "packagesPath": "C:\\Users\\yalbo\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\yalbo\\Projects\\DSA\\StoreApp\\obj\\",
       "projectStyle": "PackageReference",
@@ -137,7 +137,7 @@
         "dependencies": {
           "Spectre.Console": {
             "target": "Package",
-            "version": "[0.57.2, )"
+            "version": "[*, )"
           }
         },
         "imports": [

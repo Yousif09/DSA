@@ -1,6 +1,9 @@
 ﻿using System.Net.Http.Headers;
 using System.Reflection;
 using Spectre.Console;
+using System.Collections.Generic;
+using Spectre.Console;
+using System.ComponentModel.DataAnnotations.Schema;
 
 
 namespace DSA.StoreApp;
@@ -51,6 +54,19 @@ public sealed class StoreApp
         }
     ];
 
+
+
+    /* ToDictionary creates one pair for each Product. The lambda chooses the SKU as the key, while the Product itself becomes the value.
+     * Duplicate starting SKUs would cause initalization to fail, which exposes invalid seed data immediately.
+     */
+    private static readonly Dictionary<string, Product> ProductsBySku =
+        Products.ToDictionary(
+            product => product.Sku, // this will be the key.
+            StringComparer.OrdinalIgnoreCase); 
+
+
+
+
     // when function is called this goes in a loop until the user exits. 
     public void Run()
     {
@@ -64,7 +80,7 @@ public sealed class StoreApp
                 new SelectionPrompt<string>()
                 .Title("What would you like to do?")
                 .PageSize(5)
-                .AddChoices("View Departments", "Manage Products", "Exit"));
+                .AddChoices("View Departments", "Manage Products","Find Product by SKU", "Exit"));
 
 
             switch(choice)
@@ -74,7 +90,10 @@ public sealed class StoreApp
                     break;
                 case "Manage Products":
                     ShowProductMenu();
-                    break; 
+                    break;
+                case "Find Product by SKU":
+                    FindProductBySku();
+                    break;
                 case "Exit":
                     isRunning = false;
                     break;
@@ -199,11 +218,13 @@ public sealed class StoreApp
             .Trim()
             .ToUpperInvariant(); 
 
-        if(Products.Exists(product => product.Sku == sku))
+        
+        if(ProductsBySku.ContainsKey(sku))
         {
-            AnsiConsole.MarkupLine($"[red]A product with SKU {Markup.Escape(sku)} already exists.[/]");
+            AnsiConsole.MarkupLine(
+                $"[red]A product with SKU {Markup.Escape(sku)} already exists.[/]");
             Pause();
-            return;
+            return; 
         }
 
         string name = AnsiConsole.Prompt(
@@ -229,18 +250,20 @@ public sealed class StoreApp
           new TextPrompt<int>("Stock Quantity:")
           .Validate(value => value >= 0
           ? ValidationResult.Success()
-          : ValidationResult.Error("[red]Stock quantity cannot be negative.[/]"))); 
+          : ValidationResult.Error("[red]Stock quantity cannot be negative.[/]")));
 
 
-        Products.Add(new Product
+        var product = new Product
         {
             Name = name,
             Sku = sku,
             Price = price,
             Department = department,
             StockQuantity = stockQuantity
-        });
+        };
 
+        Products.Add(product);
+        ProductsBySku.Add(product.Sku, product); 
         AnsiConsole.MarkupLine("[green]Product added successfully.[/]");
         Pause();
 
@@ -305,12 +328,45 @@ public sealed class StoreApp
     }
 
 
+
+    private static void FindProductBySku()
+    {
+        AnsiConsole.Clear();
+
+        string sku = AnsiConsole.Ask<string>("Enter product SKU:"); 
+
+        if(!ProductsBySku.TryGetValue(sku, out Product? product))
+        {
+            AnsiConsole.MarkupLine($"[yellow]No Product was found with SKU {Markup.Escape(sku)}.[/]");
+            Pause();
+            return;
+        }
+
+        var table = new Table()
+            .Title("[green]Product Details[/]")
+            .AddColumn("Field")
+            .AddColumn("Value")
+            .AddRow("Name", Markup.Escape(product.Name))
+            .AddRow("SKU", Markup.Escape(product.Sku))
+            .AddRow("Department", Markup.Escape(product.Department))
+            .AddRow("Price", product.Price.ToString())
+            .AddRow("Stock", product.StockQuantity.ToString());
+
+        AnsiConsole.Write(table);
+        Pause(); 
+
+
+    }
+
+
     // the product methods all pause before returning:
     private static void Pause()
     {
         AnsiConsole.MarkupLine("[grey]Press any key to return...[/]");
         Console.ReadKey(intercept: true);
     }
+
+
 
 
 
@@ -353,9 +409,9 @@ public sealed class StoreApp
         Console.WriteLine(products.Count); // 2
         Console.WriteLine(products.Capacity);  // at least 2
 
-        products.AddRange([ "Socks", "Deodorant"]);
+        products.AddRange(["Socks", "Deodorant"]);
         products.Insert(1, "Desk Lamp"); // Wireless Mouse, Desk Lamp, Coffee Beans, Socks, Deodorant. 
-        foreach(string product in products)
+        foreach (string product in products)
         {
             Console.WriteLine(product);
         }
@@ -363,7 +419,7 @@ public sealed class StoreApp
 
         Console.WriteLine(products[0]);  // Wireless Mouse.
         Console.WriteLine(products[^1]);  // Deodorant
-        products[0] = "Keyboard"; 
+        products[0] = "Keyboard";
         Console.WriteLine(products[0]);
 
 
@@ -378,20 +434,113 @@ public sealed class StoreApp
 
 
         // removing elements:
-        bool removed = products.Remove("Desk Lamp"); // True
+       // bool removed = products.Remove("Desk Lamp"); // True
         products.RemoveAt(0); // removes element at index 0 
         int removedCount = products.RemoveAll(name => name == "Deodorant"); // 1
-       // products.Clear(); // removes everything
+                                                                            // products.Clear(); // removes everything
         Console.WriteLine("------------");
 
 
-        foreach(string product in products)
+        foreach (string product in products)
         {
             Console.WriteLine(product);
         }
 
         products.Sort();
         products.Reverse();
+        Console.WriteLine("------------");
+
+
+        // Dictionary TKey   TValue
+        Dictionary<string, decimal> prices = new();
+        prices.Add("ELE-001", 29.99m);
+        prices.Add("GRO-004", 14.50m);
+
+        Console.WriteLine(prices["ELE-001"]); // 29.99
+
+        //var productsBySku = new Dictionary<string, string>
+        //{
+        //    ["ELE-001"] = "Wireless mouse",
+        //    ["GRO-004"] = "Coffee Beans"
+        //};
+
+        // Throws ArguementException because ELE-001 already exists.
+        //productsBySku.Add("ELE-001", "Keyboard"); 
+
+        // ADDING PAIRS SAFELY:
+
+        var stocksBySku = new Dictionary<string, int>();
+        stocksBySku.Add("ELE-001", 12);
+
+        bool added = stocksBySku.TryAdd("GRO-004", 20);
+        bool duplicateAdded = stocksBySku.TryAdd("ELE-001", 99);
+
+        Console.WriteLine(added); // True
+        Console.WriteLine(duplicateAdded); // False
+
+
+
+        // READING VALUES SAFELY: 
+        if(stocksBySku.TryGetValue("ELE-001", out int stock))
+        {
+            Console.WriteLine($"Stock: {stock}");
+        } else
+        {
+            Console.WriteLine("Product not found.");
+        }
+
+
+        // UPDATING AND REMOVING PAIRS: 
+
+        var reassignedStock = stocksBySku["ELE-001"] = 15;
+        bool removed = stocksBySku.Remove("GRO-004");
+        Console.WriteLine(removed);
+        Console.WriteLine(reassignedStock);
+
+       // stocksBySku.Clear();
+
+
+
+        // ITERATING THROUGH A DICTIONARY: 
+        foreach(KeyValuePair<string, int> pair in stocksBySku)
+        {
+            Console.WriteLine($"{pair.Key}: {pair.Value}"); 
+        }
+
+        foreach(string sku in stocksBySku.Keys)
+        {
+            Console.WriteLine(sku); 
+        }
+
+        foreach(int quantity in stocksBySku.Values)
+        {
+            Console.WriteLine(quantity); 
+        }
+
+        Console.WriteLine("---------");
+
+
+        // STRING KEYS AND COMPARERS: 
+        var productsBySku = new Dictionary<string, Product>(
+            StringComparer.OrdinalIgnoreCase);
+
+        productsBySku["ELE-001"] = null; 
+
+        productsBySku.ContainsKey("ELE-001"); // True
+        productsBySku.ContainsKey("ele-001"); // also True
+
+
+        var tags = new HashSet<string>();
+
+        tags.Add("wireless");
+        tags.Add("computer");
+        tags.Add("accessory");
+
+        Console.WriteLine(tags.Count); //3
+
+       
 
     }
 }
+
+
