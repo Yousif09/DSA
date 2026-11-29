@@ -80,7 +80,7 @@ public sealed class StoreApp
                 new SelectionPrompt<string>()
                 .Title("What would you like to do?")
                 .PageSize(5)
-                .AddChoices("View Departments", "Manage Products","Find Product by SKU", "Exit"));
+                .AddChoices("View Departments", "Manage Products","Find Product by SKU", "Manage Product Tags", "Exit"));
 
 
             switch(choice)
@@ -94,6 +94,9 @@ public sealed class StoreApp
                 case "Find Product by SKU":
                     FindProductBySku();
                     break;
+                case "Manage Product Tags":
+                    ManageProductTags();
+                    break; 
                 case "Exit":
                     isRunning = false;
                     break;
@@ -329,6 +332,7 @@ public sealed class StoreApp
 
 
 
+    // method that finds a product by the corresponding UUID. 
     private static void FindProductBySku()
     {
         AnsiConsole.Clear();
@@ -356,6 +360,116 @@ public sealed class StoreApp
         Pause(); 
 
 
+    }
+
+
+
+    // manages products by tags: 
+    private static void ManageProductTags()
+    {
+        AnsiConsole.Clear();
+
+        if(Products.Count == 0)
+        {
+            AnsiConsole.MarkupLine("[yellow]There are no products.[/]");
+            Pause();
+            return;
+        }
+
+        string sku = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+            .Title("choose a product:")
+            .AddChoices(Products.Select(product => product.Sku)));
+
+        Product product = ProductsBySku[sku];
+        bool returnToMainMenu = false; 
+
+        while(!returnToMainMenu)
+        {
+            AnsiConsole.Clear();
+            ShowProductTags(product);
+
+            string choice = AnsiConsole.Prompt(
+                new SelectionPrompt<string>()
+                .Title($"Manage tags for [green]{Markup.Escape(product.Name)}[/]")
+                .AddChoices("Add Tag", "Remove Tag", "Return"));
+
+
+            switch(choice)
+            {
+                case "Add Tag":
+                    AddProductTag(product);
+                    break;
+                case "Remove Tag":
+                    RemoveProductTag(product);
+                    break;
+                case "Return":
+                    returnToMainMenu = true;
+                    break;
+            }
+        }
+    }
+
+
+
+
+    // shows a product by the corresponding tag:
+    private static void ShowProductTags(Product product)
+    {
+        AnsiConsole.MarkupLine($"[green]Product Tags - {Markup.Escape(product.Name)}[/]"); 
+
+        if(product.Tags.Count == 0)
+        {
+            AnsiConsole.MarkupLine("[grey]NO tags assigned.[/]");
+            return;
+        }
+
+        foreach(string tag in product.Tags.OrderBy(tag => tag))
+        {
+            AnsiConsole.MarkupLine($"- {Markup.Escape(tag)}"); 
+        }
+    }
+
+
+
+
+    // adds a product tag:
+    private static void AddProductTag(Product product)
+    {
+        string tag = AnsiConsole.Ask<string>("Tag to add:").Trim(); 
+
+        if(string.IsNullOrWhiteSpace(tag))
+        {
+            AnsiConsole.MarkupLine("[red]A tag cannot be empty.[/]");
+        }else if(product.Tags.Add(tag))
+        {
+            AnsiConsole.MarkupLine("[green]Tag Added.[/]");
+        } else
+        {
+            AnsiConsole.MarkupLine($"[yellow]The tag {Markup.Escape(tag)} is already assigned.[/]");
+        }
+        Pause();
+    }
+
+
+    //removes a product by tag:
+    private static void RemoveProductTag(Product product)
+    {
+        if(product.Tags.Count == 0)
+        {
+            AnsiConsole.MarkupLine("[yellow]This product has no tags[/]");
+            Pause();
+            return;
+        }
+
+        string tag = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+            .Title("Choose a tag to remove:")
+            .AddChoices(product.Tags.OrderBy(tag => tag)));
+
+        product.Tags.Remove(tag);
+        AnsiConsole.MarkupLine("[green]Tag removed.[/]");
+        Pause();  
     }
 
 
@@ -493,8 +607,8 @@ public sealed class StoreApp
         // UPDATING AND REMOVING PAIRS: 
 
         var reassignedStock = stocksBySku["ELE-001"] = 15;
-        bool removed = stocksBySku.Remove("GRO-004");
-        Console.WriteLine(removed);
+       // bool removed = stocksBySku.Remove("GRO-004");
+        //Console.WriteLine(removed);
         Console.WriteLine(reassignedStock);
 
        // stocksBySku.Clear();
@@ -529,17 +643,51 @@ public sealed class StoreApp
         productsBySku.ContainsKey("ELE-001"); // True
         productsBySku.ContainsKey("ele-001"); // also True
 
+        //HASHSETS:
+        //var tags = new HashSet<string>();
 
-        var tags = new HashSet<string>();
+        //bool firstAdd = tags.Add("wireless");
 
-        tags.Add("wireless");
-        tags.Add("computer");
-        tags.Add("accessory");
+        //bool hasWireless = tags.Contains("wireless");
+        //bool removed = tags.Remove("wireless");
 
-        Console.WriteLine(tags.Count); //3
+        //Console.WriteLine(hasWireless);// True
+        //Console.WriteLine(removed); // True
+        //tags.Clear(); 
 
-       
 
+        //var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        //tags.Add("wireless");
+        //tags.Add("accessory"); 
+        //bool addedAgain = tags.Add("WIRELESS");
+        //Console.WriteLine(addedAgain); // false
+
+        //foreach(string tag in tags)
+        //{
+        //    Console.WriteLine(tasg);
+        //}
+
+
+        var mouseTags = new HashSet<string>(["wireless", "computer", "accessory"]);
+        var keyboardTags = new HashSet<string>(["wireless", "computer", "peripheral"]);
+
+        var allTags = new HashSet<string>(mouseTags);
+        allTags.UnionWith(keyboardTags); // wireless, computer, accessory, peripheral
+
+        var sharedTags = new HashSet<string>(mouseTags);
+        sharedTags.IntersectWith(keyboardTags); // wireless, computer
+
+
+        var mouseOnlyTags = new HashSet<string>(mouseTags);
+        mouseOnlyTags.ExceptWith(keyboardTags); // accessory
+
+
+        var requiredTags = new HashSet<string>(["computer", "wireless"]);
+
+        bool hasEveryRequiredTag = mouseTags.IsSupersetOf(requiredTags);
+        bool requirementsFitMouse = requiredTags.IsSubsetOf(mouseTags);
+        bool sharesAnyTag = mouseTags.Overlaps(keyboardTags);
+        bool exactlyEqual = mouseTags.SetEquals(keyboardTags);
     }
 }
 

@@ -79,7 +79,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "Spectre.Console >= *"
+      "Spectre.Console >= 0.57.2"
     ]
   },
   "packageFolders": {
@@ -137,7 +137,7 @@
         "dependencies": {
           "Spectre.Console": {
             "target": "Package",
-            "version": "[*, )"
+            "version": "[0.57.2, )"
           }
         },
         "imports": [

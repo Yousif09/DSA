@@ -477,3 +477,133 @@ HashSet<T>:
 	* So what is a HashSet? A HashSet<T> is a collection of unique values. It answers a simple question clearly
 	  which is: (is the value a member of the set?) Unlike a dictionary, it stores values by themselves rather than key-value pairs.
 
+	    //HASHSETS:
+        var tags = new HashSet<string>();
+
+        tags.Add("wireless");
+        tags.Add("computer");
+        tags.Add("accessory");
+
+        Console.WriteLine(tags.Count); //3
+
+
+	A set has no indexer, so tags[0] does NOT compile. a tag's membership matters, its numbered position does NOT. 
+
+	* Duplicates are rejected: 
+		var tags = new HashSet<string>();
+
+        bool firstAdd = tags.Add("wireless");
+        bool secondAdd = tags.Add("wireless");
+        Console.WriteLine(firstAdd); // true
+        Console.WriteLine(secondAdd); //false
+        Console.WriteLine(tags.Count); //1 
+
+	Add returns true when the value was added and false when an equal value already existed. It does NOT throw for a duplicate. 
+    That return value lets the store show a useful message without first performing a seperate membership check. 
+
+
+
+	* Contains, Remove, and Clear: 
+
+		var tags = new HashSet<string>();
+        bool firstAdd = tags.Add("wireless");
+
+        bool hasWireless = tags.Contains("wireless");
+        bool removed = tags.Remove("wireless");
+
+        Console.WriteLine(hasWireless);// True
+        Console.WriteLine(removed); // True
+        tags.Clear(); 
+
+	Contains tests membership. Remove returns whether an item was present and removed. Clear empties the whole set. These operations
+	express the language of a set directly.
+
+
+
+    * Case-Insensitive Tags: 
+
+	    var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        tags.Add("wireless");
+        bool addedAgain = tags.Add("WIRELESS");
+        Console.WriteLine(addedAgain); // false
+
+
+    Just like the SKU dictionary, a string HashSet accepts a comparer. 
+	StringComparer.OrdinalIgnoreCase makes wireless, Wireless, and even WIRELESS equal for membership purposes. The set keeps the 
+	spelling o fhte first value that was successfully added. 
+
+
+
+    * Iterating and Ordering: 
+
+	  foreach(string tag in tags)
+        {
+            Console.WriteLine(tag);
+        }
+
+		
+	A HashSet can be enumerated, but its order should NOT represent business meaning. If the UI
+	needs alphabetical tags, create an ordered view when displaying them, for example:
+	tags.OrderBy(tag => tag). The set remains responsible for uniqueness; the query handles presentation order. 
+
+
+
+
+	* Set Operation: HashSet also supports operations from mathematical sets. You do not need advanced mathematics to use them; each
+	  method answers a practical collection question. 
+
+
+	    var mouseTags = new HashSet<string>(["wireless", "computer", "accessory"]);
+        var keyboardTags = new HashSet<string>(["wireless", "computer", "peripheral"]);
+
+        var allTags = new HashSet<string>(mouseTags);
+        allTags.UnionWith(keyboardTags); // wireless, computer, accessory, peripheral
+
+        var sharedTags = new HashSet<string>(mouseTags);
+        sharedTags.IntersectWith(keyboardTags); // wireless, computer
+
+
+        var mouseOnlyTags = new HashSet<string>(mouseTags);
+        mouseOnlyTags.ExceptWith(keyboardTags); // accessory
+
+
+	* UnionWith: Keeps every value that appears in either set. (combines them)
+	* IntersectWith: keeps only valeus SHARED by both sets
+	* ExceptWith: removes values found in the other set.
+	* SymmetricExceptWith: keeps values found in only one of the sets. 
+
+	These methods modify the set on which they are called. The examples create copies first so the original product
+	tags remain unchanged
+
+
+
+	* Set Relationship Checks:
+
+	
+        var requiredTags = new HashSet<string>(["computer", "wireless"]);
+
+        bool hasEveryRequiredTag = mouseTags.IsSupersetOf(requiredTags);
+        bool requirementsFitMouse = requiredTags.IsSubsetOf(mouseTags);
+        bool sharesAnyTag = mouseTags.Overlaps(keyboardTags);
+        bool exactlyEqual = mouseTags.SetEquals(keyboardTags);
+
+
+	A subset contains no values outside the other set. A superset contains every value from the other set. 
+	Overlaps asks whether at least one value is shared, while SetEquals asks whether both sets contain exactly 
+	the same values regardless of enumeration order. 
+
+
+	* List, Dictionary, or HashSet?
+
+	  * Use List<T> for an ordered, growable sequence that may contain duplicates.
+	  * Use Dictionary<TKey, TValue> When a unique key identifies a corresponding value.
+	  * Use HashSet<T> when each value must appear at most once and membership is the main concern.
+	  * Choose based on the meaning and operations required by the feature, not merely because one type is familiar.
+
+    * In summary: 
+
+		* A HashSet<T> stores unique values and models membership 
+		* Add returns false instead of inserting a duplicate
+		* A comparer defines equality consistently for string values
+		* Set operations combine, compare, and subtract groups of unique values.
+		* Each Product now owns a case-insensitive HashSet of tags.

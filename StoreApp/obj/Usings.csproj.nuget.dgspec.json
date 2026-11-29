@@ -55,7 +55,7 @@
           "dependencies": {
             "Spectre.Console": {
               "target": "Package",
-              "version": "[*, )"
+              "version": "[0.57.2, )"
             }
           },
           "imports": [
