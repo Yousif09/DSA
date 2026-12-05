@@ -603,7 +603,103 @@ HashSet<T>:
     * In summary: 
 
 		* A HashSet<T> stores unique values and models membership 
-		* Add returns false instead of inserting a duplicate
+		* Add returns false instead of inse
 		* A comparer defines equality consistently for string values
 		* Set operations combine, compare, and subtract groups of unique values.
 		* Each Product now owns a case-insensitive HashSet of tags.
+
+
+
+
+
+
+
+
+
+
+
+Stack<T>: 
+
+
+	* The store can add and update products, but it cannot remove safely. A removal feature becomes much friendlier
+	  when useers can undo a mistake. Undo naturally introduces Stack<T>, removed products will be placed on a stack. The most
+	  recently removed product will be the first one restored. 
+
+	* What is a Stack? A stack is a collection that follows Last in, First out, commonly shortened to LIFO. 
+	  Values enter and leave from the same end, called the top. 
+
+	    var removedSkus = new Stack<string>();
+
+        removedSkus.Push("ELE-001");
+        removedSkus.Push("GRO-004");
+
+        Console.WriteLine(removedSkus.Pop()); // GRO-004
+        Console.WriteLine(removedSkus.Pop()); // ELE-001
+
+	* ELE-001 was entered first, but GRO-004 entered last and therefore left first. A stack does NOT 
+	  let the user choose an arbitrary item to remove from the middle; its behavior is deliberately restricted. 
+
+	 
+	* Push: Place a value on top:
+
+	
+        var removedProducts = new Stack<Product>();
+
+        removedProducts.Push(mouse);
+        removedProducts.Push(coffee);
+        Console.WriteLine(removedProducts.Count); // 2
+
+	* Push adds a value to the top of the stack. After these calls, Coffee is going to be on top of mouse. 
+	  And Count reports how many removed products are available to restore.
+	  
+
+	* Pop: Remove the Top value:
+		
+		Product productToRestore = removedProducts.Pop();
+        Console.WriteLine(productToRestore.Name); // Coffee
+
+	* Pop returns and removes the top value. Calling it on an empty stack throws an
+	  InvalidOperationException, so applications must handle the empty case. 
+
+
+	* Peek: Inspect without removing:
+
+		Product nextProduct = removedProducts.Peek();
+        Console.WriteLine(nextProduct.Name);
+        Console.WriteLine(removedProducts.Count); // Count remains unchanged .
+
+	* Peek returns the top value without removing it. It is useful when the store needs to validate or preview
+	  the next product before deciding whether restoration can continue. Like Pop, Peek throws 
+	  when the stack is empty. 
+
+
+
+	* TryPop and TryPeek:
+
+		The Try methods return false when the stack is empty instead of throwing. Use
+		TryPeek when validation must happen before removal. Use TryPop when taking the value 
+		immediately is safe.  
+
+
+
+	* Enumerating a Stack:
+
+	     
+        foreach(Product product in removedProducts)
+        {
+            Console.WriteLine(product.Name);
+        }
+
+	* Enumeration visits the stack from top to bottom. So the most recently removed
+	  Product appears first. A foreach loop does NOT pop values; count remains unchanged. 
+
+
+
+	* So when should you use a Stack?
+
+	  * Use a stack when the most recent item must be procesed first. 
+	  * Stacks are natural for undo histories, nested operations, backtracking, and temporary work 
+	     that must be reversed. 
+	  * Do NOT use a stack when users need indexed access or arbitrary removal. 
+	  * Do NOT use a stack when the oldest item must be processed first; that behavior belongs to a queue. 
+

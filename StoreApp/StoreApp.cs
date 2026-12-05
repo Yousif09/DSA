@@ -688,7 +688,55 @@ public sealed class StoreApp
         bool requirementsFitMouse = requiredTags.IsSubsetOf(mouseTags);
         bool sharesAnyTag = mouseTags.Overlaps(keyboardTags);
         bool exactlyEqual = mouseTags.SetEquals(keyboardTags);
+
+
+
+
+        // STACKS:
+
+        var removedSkus = new Stack<string>();
+
+        removedSkus.Push("ELE-001");
+        removedSkus.Push("GRO-004");
+
+        Console.WriteLine(removedSkus.Pop()); // GRO-004
+        Console.WriteLine(removedSkus.Pop()); // ELE-001
+
+        // Push: 
+        var removedProducts = new Stack<Product>();
+
+        removedProducts.Push(mouse);
+        removedProducts.Push(coffee);
+        Console.WriteLine(removedProducts.Count); // 2
+
+        // Pop: removing the top value. 
+        Product productToRestore = removedProducts.Pop();
+        Console.WriteLine(productToRestore.Name); // Coffee
+
+
+        // Peeking: 
+        Product nextProduct = removedProducts.Peek();
+        Console.WriteLine(nextProduct.Name);
+        Console.WriteLine(removedProducts.Count); // Count remains unchanged .
+
+
+        if(removedProducts.TryPeek(out Product? nextProduct))
+        {
+            Console.WriteLine($"Next to restore: {nextProduct.Name}");
+        }
+
+        if(removedProducts.TryPop(out Product? restoredProduct))
+        {
+            Console.WriteLine($"Restoring: {restoredProduct.Name}"); 
+        }
+
+        
+        foreach(Product product in removedProducts)
+        {
+            Console.WriteLine(product.Name);
+        }
     }
+
 }
 
 

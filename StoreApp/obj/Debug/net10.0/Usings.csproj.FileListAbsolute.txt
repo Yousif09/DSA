@@ -17,3 +17,12 @@ C:\Users\yalbo\Projects\DSA\StoreApp\obj\Debug\net10.0\refint\Usings.dll
 C:\Users\yalbo\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.pdb
 C:\Users\yalbo\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.genruntimeconfig.cache
 C:\Users\yalbo\Projects\DSA\StoreApp\obj\Debug\net10.0\ref\Usings.dll
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.csproj.AssemblyReference.cache
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.AssemblyInfoInputs.cache
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.AssemblyInfo.cs
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.csproj.CoreCompileInputs.cache
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.sourcelink.json
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.dll
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\refint\Usings.dll
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.pdb
