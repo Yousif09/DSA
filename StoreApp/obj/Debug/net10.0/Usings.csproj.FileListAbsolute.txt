@@ -26,3 +26,13 @@ C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.sourcelin
 C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.dll
 C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\refint\Usings.dll
 C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.pdb
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Usings.exe
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Usings.deps.json
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Usings.runtimeconfig.json
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Usings.dll
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Usings.pdb
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Spectre.Console.dll
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\bin\Debug\net10.0\Spectre.Console.Ansi.dll
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.csproj.Up2Date
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\Usings.genruntimeconfig.cache
+C:\Users\Yousif\Desktop\Projects\DSA\StoreApp\obj\Debug\net10.0\ref\Usings.dll

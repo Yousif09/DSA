@@ -2,7 +2,6 @@
 using System.Reflection;
 using Spectre.Console;
 using System.Collections.Generic;
-using Spectre.Console;
 using System.ComponentModel.DataAnnotations.Schema;
 
 
@@ -498,150 +497,150 @@ public sealed class StoreApp
     public static void PracticeExercises()
     {
 
-        // ARRAYS:
-        Console.WriteLine(Departments[0]); // Electronics.
-        Console.WriteLine(Departments[^1]); // Sports.
+       // // ARRAYS:
+       // Console.WriteLine(Departments[0]); // Electronics.
+       // Console.WriteLine(Departments[^1]); // Sports.
 
-        Departments[0] = "Candy";
-        int length = Departments.Length;
-        Console.WriteLine(length); // 5
+       // Departments[0] = "Candy";
+       // int length = Departments.Length;
+       // Console.WriteLine(length); // 5
 
-        int homeIndex = Departments.IndexOf("Home");
-        Console.WriteLine(homeIndex); // 3
+       // int homeIndex = Departments.IndexOf("Home");
+       // Console.WriteLine(homeIndex); // 3
 
-        string[] departmentCopy = new string[Departments.Length];
-        Array.Copy(Departments, departmentCopy, Departments.Length);
-        Array.Sort(departmentCopy);
-        Console.WriteLine("--------------");
-
-
-        // LISTS: 
-        var products = new List<string>();
-        products.Add("Wireless mouse");
-        products.Add("Coffee Beans");
-
-        Console.WriteLine(products.Count); // 2
-        Console.WriteLine(products.Capacity);  // at least 2
-
-        products.AddRange(["Socks", "Deodorant"]);
-        products.Insert(1, "Desk Lamp"); // Wireless Mouse, Desk Lamp, Coffee Beans, Socks, Deodorant. 
-        foreach (string product in products)
-        {
-            Console.WriteLine(product);
-        }
+       // string[] departmentCopy = new string[Departments.Length];
+       // Array.Copy(Departments, departmentCopy, Departments.Length);
+       // Array.Sort(departmentCopy);
+       // Console.WriteLine("--------------");
 
 
-        Console.WriteLine(products[0]);  // Wireless Mouse.
-        Console.WriteLine(products[^1]);  // Deodorant
-        products[0] = "Keyboard";
-        Console.WriteLine(products[0]);
+       // // LISTS: 
+       // var products = new List<string>();
+       // products.Add("Wireless mouse");
+       // products.Add("Coffee Beans");
+
+       // Console.WriteLine(products.Count); // 2
+       // Console.WriteLine(products.Capacity);  // at least 2
+
+       // products.AddRange(["Socks", "Deodorant"]);
+       // products.Insert(1, "Desk Lamp"); // Wireless Mouse, Desk Lamp, Coffee Beans, Socks, Deodorant. 
+       // foreach (string product in products)
+       // {
+       //     Console.WriteLine(product);
+       // }
 
 
-        bool hasCoffee = products.Contains("Coffee"); // False
-        int socksIndex = products.IndexOf("Socks"); // [3]
-
-        /* inside of it is a lambda expression (mini, unnamed function), that defines the search condition. Where
-         name is a temporary variable representing each individual item as the loop checks the list, 
-        =>: lambda operator, which is read as "such that". name.Length > 5: condition being tested*/
-        bool hasLongName = products.Exists(name => name.Length > 5); // True
-        string? firstWithS = products.Find(name => name.StartsWith('S')); // Socks
+       // Console.WriteLine(products[0]);  // Wireless Mouse.
+       // Console.WriteLine(products[^1]);  // Deodorant
+       // products[0] = "Keyboard";
+       // Console.WriteLine(products[0]);
 
 
-        // removing elements:
-       // bool removed = products.Remove("Desk Lamp"); // True
-        products.RemoveAt(0); // removes element at index 0 
-        int removedCount = products.RemoveAll(name => name == "Deodorant"); // 1
-                                                                            // products.Clear(); // removes everything
-        Console.WriteLine("------------");
+       // bool hasCoffee = products.Contains("Coffee"); // False
+       // int socksIndex = products.IndexOf("Socks"); // [3]
+
+       // /* inside of it is a lambda expression (mini, unnamed function), that defines the search condition. Where
+       //  name is a temporary variable representing each individual item as the loop checks the list, 
+       // =>: lambda operator, which is read as "such that". name.Length > 5: condition being tested*/
+       // bool hasLongName = products.Exists(name => name.Length > 5); // True
+       // string? firstWithS = products.Find(name => name.StartsWith('S')); // Socks
 
 
-        foreach (string product in products)
-        {
-            Console.WriteLine(product);
-        }
-
-        products.Sort();
-        products.Reverse();
-        Console.WriteLine("------------");
+       // // removing elements:
+       //// bool removed = products.Remove("Desk Lamp"); // True
+       // products.RemoveAt(0); // removes element at index 0 
+       // int removedCount = products.RemoveAll(name => name == "Deodorant"); // 1
+       //                                                                     // products.Clear(); // removes everything
+       // Console.WriteLine("------------");
 
 
-        // Dictionary TKey   TValue
-        Dictionary<string, decimal> prices = new();
-        prices.Add("ELE-001", 29.99m);
-        prices.Add("GRO-004", 14.50m);
+       // foreach (string product in products)
+       // {
+       //     Console.WriteLine(product);
+       // }
 
-        Console.WriteLine(prices["ELE-001"]); // 29.99
-
-        //var productsBySku = new Dictionary<string, string>
-        //{
-        //    ["ELE-001"] = "Wireless mouse",
-        //    ["GRO-004"] = "Coffee Beans"
-        //};
-
-        // Throws ArguementException because ELE-001 already exists.
-        //productsBySku.Add("ELE-001", "Keyboard"); 
-
-        // ADDING PAIRS SAFELY:
-
-        var stocksBySku = new Dictionary<string, int>();
-        stocksBySku.Add("ELE-001", 12);
-
-        bool added = stocksBySku.TryAdd("GRO-004", 20);
-        bool duplicateAdded = stocksBySku.TryAdd("ELE-001", 99);
-
-        Console.WriteLine(added); // True
-        Console.WriteLine(duplicateAdded); // False
+       // products.Sort();
+       // products.Reverse();
+       // Console.WriteLine("------------");
 
 
+       // // Dictionary TKey   TValue
+       // Dictionary<string, decimal> prices = new();
+       // prices.Add("ELE-001", 29.99m);
+       // prices.Add("GRO-004", 14.50m);
 
-        // READING VALUES SAFELY: 
-        if(stocksBySku.TryGetValue("ELE-001", out int stock))
-        {
-            Console.WriteLine($"Stock: {stock}");
-        } else
-        {
-            Console.WriteLine("Product not found.");
-        }
+       // Console.WriteLine(prices["ELE-001"]); // 29.99
 
+       // //var productsBySku = new Dictionary<string, string>
+       // //{
+       // //    ["ELE-001"] = "Wireless mouse",
+       // //    ["GRO-004"] = "Coffee Beans"
+       // //};
 
-        // UPDATING AND REMOVING PAIRS: 
+       // // Throws ArguementException because ELE-001 already exists.
+       // //productsBySku.Add("ELE-001", "Keyboard"); 
 
-        var reassignedStock = stocksBySku["ELE-001"] = 15;
-       // bool removed = stocksBySku.Remove("GRO-004");
-        //Console.WriteLine(removed);
-        Console.WriteLine(reassignedStock);
+       // // ADDING PAIRS SAFELY:
 
-       // stocksBySku.Clear();
+       // var stocksBySku = new Dictionary<string, int>();
+       // stocksBySku.Add("ELE-001", 12);
+
+       // bool added = stocksBySku.TryAdd("GRO-004", 20);
+       // bool duplicateAdded = stocksBySku.TryAdd("ELE-001", 99);
+
+       // Console.WriteLine(added); // True
+       // Console.WriteLine(duplicateAdded); // False
 
 
 
-        // ITERATING THROUGH A DICTIONARY: 
-        foreach(KeyValuePair<string, int> pair in stocksBySku)
-        {
-            Console.WriteLine($"{pair.Key}: {pair.Value}"); 
-        }
-
-        foreach(string sku in stocksBySku.Keys)
-        {
-            Console.WriteLine(sku); 
-        }
-
-        foreach(int quantity in stocksBySku.Values)
-        {
-            Console.WriteLine(quantity); 
-        }
-
-        Console.WriteLine("---------");
+       // // READING VALUES SAFELY: 
+       // if(stocksBySku.TryGetValue("ELE-001", out int stock))
+       // {
+       //     Console.WriteLine($"Stock: {stock}");
+       // } else
+       // {
+       //     Console.WriteLine("Product not found.");
+       // }
 
 
-        // STRING KEYS AND COMPARERS: 
-        var productsBySku = new Dictionary<string, Product>(
-            StringComparer.OrdinalIgnoreCase);
+       // // UPDATING AND REMOVING PAIRS: 
 
-        productsBySku["ELE-001"] = null; 
+       // var reassignedStock = stocksBySku["ELE-001"] = 15;
+       //// bool removed = stocksBySku.Remove("GRO-004");
+       // //Console.WriteLine(removed);
+       // Console.WriteLine(reassignedStock);
 
-        productsBySku.ContainsKey("ELE-001"); // True
-        productsBySku.ContainsKey("ele-001"); // also True
+       //// stocksBySku.Clear();
+
+
+
+       // // ITERATING THROUGH A DICTIONARY: 
+       // foreach(KeyValuePair<string, int> pair in stocksBySku)
+       // {
+       //     Console.WriteLine($"{pair.Key}: {pair.Value}"); 
+       // }
+
+       // foreach(string sku in stocksBySku.Keys)
+       // {
+       //     Console.WriteLine(sku); 
+       // }
+
+       // foreach(int quantity in stocksBySku.Values)
+       // {
+       //     Console.WriteLine(quantity); 
+       // }
+
+       // Console.WriteLine("---------");
+
+
+       // // STRING KEYS AND COMPARERS: 
+       // var productsBySku = new Dictionary<string, Product>(
+       //     StringComparer.OrdinalIgnoreCase);
+
+       // productsBySku["ELE-001"] = null; 
+
+       // productsBySku.ContainsKey("ELE-001"); // True
+       // productsBySku.ContainsKey("ele-001"); // also True
 
         //HASHSETS:
         //var tags = new HashSet<string>();
@@ -668,73 +667,128 @@ public sealed class StoreApp
         //}
 
 
-        var mouseTags = new HashSet<string>(["wireless", "computer", "accessory"]);
-        var keyboardTags = new HashSet<string>(["wireless", "computer", "peripheral"]);
+        //var mouseTags = new HashSet<string>(["wireless", "computer", "accessory"]);
+        //var keyboardTags = new HashSet<string>(["wireless", "computer", "peripheral"]);
 
-        var allTags = new HashSet<string>(mouseTags);
-        allTags.UnionWith(keyboardTags); // wireless, computer, accessory, peripheral
+        //var allTags = new HashSet<string>(mouseTags);
+        //allTags.UnionWith(keyboardTags); // wireless, computer, accessory, peripheral
 
-        var sharedTags = new HashSet<string>(mouseTags);
-        sharedTags.IntersectWith(keyboardTags); // wireless, computer
-
-
-        var mouseOnlyTags = new HashSet<string>(mouseTags);
-        mouseOnlyTags.ExceptWith(keyboardTags); // accessory
+        //var sharedTags = new HashSet<string>(mouseTags);
+        //sharedTags.IntersectWith(keyboardTags); // wireless, computer
 
 
-        var requiredTags = new HashSet<string>(["computer", "wireless"]);
-
-        bool hasEveryRequiredTag = mouseTags.IsSupersetOf(requiredTags);
-        bool requirementsFitMouse = requiredTags.IsSubsetOf(mouseTags);
-        bool sharesAnyTag = mouseTags.Overlaps(keyboardTags);
-        bool exactlyEqual = mouseTags.SetEquals(keyboardTags);
+        //var mouseOnlyTags = new HashSet<string>(mouseTags);
+        //mouseOnlyTags.ExceptWith(keyboardTags); // accessory
 
 
+        //var requiredTags = new HashSet<string>(["computer", "wireless"]);
+
+        //bool hasEveryRequiredTag = mouseTags.IsSupersetOf(requiredTags);
+        //bool requirementsFitMouse = requiredTags.IsSubsetOf(mouseTags);
+        //bool sharesAnyTag = mouseTags.Overlaps(keyboardTags);
+        //bool exactlyEqual = mouseTags.SetEquals(keyboardTags);
 
 
-        // STACKS:
-
-        var removedSkus = new Stack<string>();
-
-        removedSkus.Push("ELE-001");
-        removedSkus.Push("GRO-004");
-
-        Console.WriteLine(removedSkus.Pop()); // GRO-004
-        Console.WriteLine(removedSkus.Pop()); // ELE-001
-
-        // Push: 
-        var removedProducts = new Stack<Product>();
-
-        removedProducts.Push(mouse);
-        removedProducts.Push(coffee);
-        Console.WriteLine(removedProducts.Count); // 2
-
-        // Pop: removing the top value. 
-        Product productToRestore = removedProducts.Pop();
-        Console.WriteLine(productToRestore.Name); // Coffee
 
 
-        // Peeking: 
-        Product nextProduct = removedProducts.Peek();
-        Console.WriteLine(nextProduct.Name);
-        Console.WriteLine(removedProducts.Count); // Count remains unchanged .
+        //// STACKS:
+
+        //var removedSkus = new Stack<string>();
+
+        //removedSkus.Push("ELE-001");
+        //removedSkus.Push("GRO-004");
+
+        //Console.WriteLine(removedSkus.Pop()); // GRO-004
+        //Console.WriteLine(removedSkus.Pop()); // ELE-001
+
+        //// Push: 
+        //var removedProducts = new Stack<Product>();
+
+        //removedProducts.Push(mouse);
+        //removedProducts.Push(coffee);
+        //Console.WriteLine(removedProducts.Count); // 2
+
+        //// Pop: removing the top value. 
+        //Product productToRestore = removedProducts.Pop();
+        //Console.WriteLine(productToRestore.Name); // Coffee
 
 
-        if(removedProducts.TryPeek(out Product? nextProduct))
+        //// Peeking: 
+        //Product nextProduct = removedProducts.Peek();
+        //Console.WriteLine(nextProduct.Name);
+        //Console.WriteLine(removedProducts.Count); // Count remains unchanged .
+
+
+        //if(removedProducts.TryPeek(out Product? nextProduct))
+        //{
+        //    Console.WriteLine($"Next to restore: {nextProduct.Name}");
+        //}
+
+        //if(removedProducts.TryPop(out Product? restoredProduct))
+        //{
+        //    Console.WriteLine($"Restoring: {restoredProduct.Name}"); 
+        //}
+
+
+        //foreach(Product product in removedProducts)
+        //{
+        //    Console.WriteLine(product.Name);
+        //}
+
+
+
+
+        // QUEUES: 
+
+        var pendingOrderIds = new Queue<string>();
+
+        pendingOrderIds.Enqueue("ORD-101");
+        pendingOrderIds.Enqueue("ORD-102");
+        pendingOrderIds.Enqueue("ORD-103");
+
+        Console.WriteLine(pendingOrderIds.Dequeue()); // ORD-101
+        Console.WriteLine(pendingOrderIds.Dequeue()); // ORD-102 
+
+
+
+
+        var pendingOrders = new Queue<Order>();
+
+        pendingOrders.Enqueue(firstOrder);
+        pendingOrders.Enqueue(secondOrder);
+
+        Console.WriteLine(pendingOrders.Count); // 2
+
+
+        Order nextOrder = pendingOrders.Dequeue();
+        Console.WriteLine(nextOrder.Id);
+
+
+        Order nextOrder = pendingOrders.Peek();
+        Console.WriteLine(nextOrder.Id);
+        Console.WriteLine(pendingOrders.Count); // Count is unchanged. 
+
+
+        if(pendingOrders.TryPeek(out Order? nextOrder))
         {
-            Console.WriteLine($"Next to restore: {nextProduct.Name}");
+            Console.WriteLine($"Next order: {nextOrder.Id}");
         }
 
-        if(removedProducts.TryPop(out Product? restoredProduct))
+        if(pendingOrders.TryDequeue(out Order? processedOrder))
         {
-            Console.WriteLine($"Restoring: {restoredProduct.Name}"); 
+            Console.WriteLine($"Processing: {processedOrder.Id}"); 
         }
+
+
+        int position = 1; 
+        foreach(Order order in pendingOrders)
+        {
+            Console.WriteLine($"{position}: {order.Id}");
+            position++;
+        }
+
 
         
-        foreach(Product product in removedProducts)
-        {
-            Console.WriteLine(product.Name);
-        }
     }
 
 }

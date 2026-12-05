@@ -703,3 +703,117 @@ Stack<T>:
 	  * Do NOT use a stack when users need indexed access or arbitrary removal. 
 	  * Do NOT use a stack when the oldest item must be processed first; that behavior belongs to a queue. 
 
+
+
+
+
+
+
+
+
+Queue<T>:
+
+	* The store now needs to accept customer orders and process them fairly. The first order created should be the
+	  first order processed. This rule introduces Queue<T>, this is where the first-in, first-out behavior
+	  is explained, and essentially complete the pending order menu around the Queue<Order> 
+
+
+    * What is a Queue? A queue is a collection that follows First in, First Out, commonly shorted to FIFO. New values
+	  join at the back, while processing happens at the front. 
+
+        var pendingOrderIds = new Queue<string>();
+
+        pendingOrderIds.Enqueue("ORD-101");
+        pendingOrderIds.Enqueue("ORD-102");
+        pendingOrderIds.Enqueue("ORD-103");
+
+        Console.WriteLine(pendingOrderIds.Dequeue()); // ORD-101
+        Console.WriteLine(pendingOrderIds.Dequeue()); // ORD-102 
+
+
+	* ORD-101 entered first and therefore left first. Unlike a stack, the newest item does not jump
+	  ahead of older work. 
+
+	* Enqueue: Join the Back
+
+        var pendingOrders = new Queue<Order>();
+
+        pendingOrders.Enqueue(firstOrder);
+        pendingOrders.Enqueue(secondOrder);
+
+        Console.WriteLine(pendingOrders.Count); // 2
+
+	* Enqueue places a value at the back. The first order remains at the front while later
+	  orders line up behind it. 
+
+
+	* Dequeue: Process the Front: 
+
+        Order nextOrder = pendingOrders.Dequeue();
+        Console.WriteLine(nextOrder.Id);
+
+	* Dequeue returns and removes the value at the front of the queue. Calling it on an empty qeue throws
+	  an InvalidOperationException, so the empty case must be handled. 
+	
+
+
+	* Peek: Insepct the Next Order. 
+
+
+		Order nextOrder = pendingOrders.Peek();
+        Console.WriteLine(nextOrder.Id);
+        Console.WriteLine(pendingOrders.Count); // Count is unchanged. 
+
+	* Peek returns the front value without removing it. The store can preview or validate the
+	  Next order before processing it. Peek also throws when the queue is empty. 
+
+
+
+
+	* TryDequeue and TryPeek:
+
+        if(pendingOrders.TryPeek(out Order? nextOrder))
+        {
+            Console.WriteLine($"Next order: {nextOrder.Id}");
+        }
+
+        if(pendingOrders.TryDequeue(out Order? processedOrder))
+        {
+            Console.WriteLine($"Processing: {processedOrder.Id}"); 
+        }
+
+
+	* The Try methods return false when the queue is empty. Use TryPeek when the order must remain
+	  pending during validation, and TryDequeue when it is safe to take the next Order immediately. 
+
+
+	* Enumerating a Queue:
+
+        int position = 1; 
+        foreach(Order order in pendingOrders)
+        {
+            Console.WriteLine($"{position}: {order.Id}");
+            position++;
+        }
+
+
+	* Enumeration visits the queue from front to the back, which is exactly the pending processing order. a 
+	  foreach loop does NOT dequeue anything, so it is safe for a View Pending ORders screen. 
+
+
+	* Queue or Stack?
+
+		* A Queue<T> processes the oldest waiting value first: FIFO (first-in first-out)
+		* A Stack<T> processes the newest value first: LIFO (Last-in first-out) 
+		* Pending orders use a queue because customers should be served in arrival order. 
+		* Removed Products use a stack because undo should reverse the most recent removal . 
+
+		The two collections expose similarly restricted access, but they solve opposite ordering problems. Choosing
+		Correctly depends on which end of the history the application must process next. 
+
+	* So when should you use a queue? 
+
+	   * Use a queue when work must be handled in arrival order
+	   * Queues are natural for orders, print jobs, support requests, messages, and background tasks. 
+	   * Do not use a queue when users need indexed or arbitrary access 
+	   * Do not use a queue when the newest action must be reversed first; use a stack for that behavior. 

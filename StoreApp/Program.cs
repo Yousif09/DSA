@@ -9,5 +9,5 @@ using Spectre.Console;
 
 
 
-//StoreApp.PracticeExercises();
+StoreApp.PracticeExercises();
 
